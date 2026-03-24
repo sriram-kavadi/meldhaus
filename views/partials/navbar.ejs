@@ -1,0 +1,50 @@
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR PARTIAL — Fixed top navigation
+     ═══════════════════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#hero" class="logo-text text-2xl font-black tracking-widest text-white hover:text-red-500 transition-colors duration-300">
+      MELD<span class="text-red-600">HAUS</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium tracking-widest uppercase text-gray-300">
+      <li><a href="#about"    class="nav-link hover:text-white transition-colors duration-300">About</a></li>
+      <li><a href="#menu"     class="nav-link hover:text-white transition-colors duration-300">Menu</a></li>
+      <li><a href="#vibe"     class="nav-link hover:text-white transition-colors duration-300">Vibe</a></li>
+      <li><a href="#ambience" class="nav-link hover:text-white transition-colors duration-300">Ambience</a></li>
+      <li><a href="#contact"  class="nav-link hover:text-white transition-colors duration-300">Contact</a></li>
+    </ul>
+
+    <!-- CTA + Hamburger -->
+    <div class="flex items-center gap-4">
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold tracking-widest uppercase px-5 py-2.5 rounded-none transition-all duration-300 hover:shadow-[0_0_20px_rgba(229,9,20,0.6)]">
+        Reserve Table
+      </a>
+      <!-- Hamburger (mobile) -->
+      <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Open menu">
+        <span class="ham-line block w-6 h-0.5 bg-white transition-all duration-300"></span>
+        <span class="ham-line block w-6 h-0.5 bg-white transition-all duration-300"></span>
+        <span class="ham-line block w-4 h-0.5 bg-white transition-all duration-300"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-xl border-t border-red-900/30 py-6 px-6">
+    <ul class="flex flex-col gap-5 text-sm font-medium tracking-widest uppercase text-gray-300">
+      <li><a href="#about"    class="mobile-nav-link block hover:text-red-500 transition-colors">About</a></li>
+      <li><a href="#menu"     class="mobile-nav-link block hover:text-red-500 transition-colors">Menu</a></li>
+      <li><a href="#vibe"     class="mobile-nav-link block hover:text-red-500 transition-colors">Vibe</a></li>
+      <li><a href="#ambience" class="mobile-nav-link block hover:text-red-500 transition-colors">Ambience</a></li>
+      <li><a href="#contact"  class="mobile-nav-link block hover:text-red-500 transition-colors">Contact</a></li>
+      <li>
+        <a href="#contact" class="inline-block bg-red-600 text-white text-xs font-bold tracking-widest uppercase px-6 py-3 mt-2 hover:bg-red-500 transition-all">
+          Reserve Table
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

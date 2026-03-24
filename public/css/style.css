@@ -1,0 +1,179 @@
+/* ═══════════════════════════════════════════════════════════════
+   MELD HAUS — Custom Stylesheet
+   Dark luxury café — premium design system
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── CSS Variables ──────────────────────────────────────────── */
+:root {
+  --red:        #E50914;
+  --red-dark:   #b0060f;
+  --red-glow:   rgba(229, 9, 20, 0.5);
+  --dark:       #0B0B0B;
+  --dark-2:     #111111;
+  --dark-3:     #1a1a1a;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--dark);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection { background: var(--red); color: #fff; }
+
+/* ─── Logo / Display Font ────────────────────────────────────── */
+.logo-text,
+.font-display { font-family: 'Montserrat', sans-serif; }
+
+/* ─── Navbar Scroll State ────────────────────────────────────── */
+#navbar.scrolled {
+  background: rgba(11, 11, 11, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(229, 9, 20, 0.15);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* ─── Hero Overlay ───────────────────────────────────────────── */
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 11, 11, 0.85) 0%,
+    rgba(80, 0, 0, 0.4)   50%,
+    rgba(11, 11, 11, 0.9) 100%
+  );
+}
+
+/* ─── Hero Animations ────────────────────────────────────────── */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Scroll Cue ─────────────────────────────────────────────── */
+.scroll-line {
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+  50%       { opacity: 1;   transform: scaleY(1);   transform-origin: top; }
+}
+
+/* ─── Scroll Reveal ──────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Menu Card Hover Glow ───────────────────────────────────── */
+.menu-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px rgba(229, 9, 20, 0.2), 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.card-glow-border {
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: box-shadow 0.4s ease;
+}
+
+.menu-card:hover .card-glow-border {
+  box-shadow: inset 0 0 0 2px rgba(229, 9, 20, 0.5),
+              0 0 20px rgba(229, 9, 20, 0.15);
+}
+
+/* ─── About Image Hover ──────────────────────────────────────── */
+.about-img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-img-wrap:hover .about-img {
+  transform: scale(1.04);
+}
+
+/* ─── Vibe Section — Text Stroke ─────────────────────────────── */
+.text-stroke {
+  -webkit-text-stroke: 2px rgba(229, 9, 20, 0.7);
+  color: transparent;
+}
+
+/* ─── Button Glow ────────────────────────────────────────────── */
+.btn-primary:hover {
+  box-shadow: 0 0 40px var(--red-glow);
+}
+
+/* ─── Parallax Subtle ────────────────────────────────────────── */
+.parallax-bg {
+  will-change: transform;
+}
+
+/* ─── Section divider glow ───────────────────────────────────── */
+section + section {
+  position: relative;
+}
+
+/* ─── Mobile Menu Hamburger ──────────────────────────────────── */
+#hamburger.open .ham-line:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+#hamburger.open .ham-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+#hamburger.open .ham-line:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+  width: 24px;
+}
+
+/* ─── Instagram hover ────────────────────────────────────────── */
+.ig-item {
+  cursor: pointer;
+}
+
+/* ─── Noise texture overlay (luxury feel) ───────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px;
+}
+
+/* ─── Responsive tweaks ──────────────────────────────────────── */
+@media (max-width: 640px) {
+  .text-stroke { -webkit-text-stroke: 1px rgba(229, 9, 20, 0.7); }
+}
